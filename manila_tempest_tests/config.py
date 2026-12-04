@@ -25,6 +25,23 @@ service_option = cfg.BoolOpt("manila",
 share_group = cfg.OptGroup(name="share", title="Share Service Options")
 
 ShareGroup = [
+    cfg.BoolOpt('run_security_service_share_creation_tests',
+                default=False,
+                help='Run CIFS and MULTI creation tests against configured '
+                     'share networks and real security services.'),
+    cfg.StrOpt('security_service_share_creation_type_id',
+               help='Existing share type accessible to the test project.'),
+    cfg.StrOpt('cifs_share_creation_network_id',
+               help='Existing CIFS share network in the test project.'),
+    cfg.StrOpt('multi_share_creation_network_id',
+               help='Existing MULTI share network in the test project.'),
+    cfg.ListOpt('cifs_share_creation_security_service_types',
+                default=['active_directory'],
+                help='Required security service types for CIFS creation.'),
+    cfg.ListOpt('multi_share_creation_security_service_types',
+                default=[],
+                help='The two distinct security service types required by '
+                     'the configured MULTI backend.'),
     cfg.StrOpt("min_api_microversion",
                default="2.0",
                help="The minimum api microversion is configured to be the "
